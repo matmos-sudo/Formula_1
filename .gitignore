@@ -1,0 +1,14 @@
+target/
+dbt_packages/
+logs/
+.user.yml
+profiles.yml
+.env
+.venv/
+.deps*/
+.local/
+.tmp/
+.pip-cache/
+__pycache__/
+*.pyc
+.DS_Store
