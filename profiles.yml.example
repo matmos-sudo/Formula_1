@@ -1,0 +1,14 @@
+f1_elt_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('F1_PG_HOST', 'localhost') }}"
+      port: "{{ env_var('F1_PG_PORT', '5432') | int }}"
+      user: "{{ env_var('F1_PG_USER', 'postgres') }}"
+      password: "{{ env_var('F1_PG_PASSWORD', '') }}"
+      dbname: "{{ env_var('F1_PG_DATABASE', 'f1_elt_dbt') }}"
+      schema: gold
+      threads: 4
+      connect_timeout: 15
+      keepalives_idle: 0
