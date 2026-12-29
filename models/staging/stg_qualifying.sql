@@ -1,20 +1,11 @@
-with source as (
-    select * from {{ source('bronze', 'qualifying') }}
-),
-
-cleaned as (
-    select
-        "qualifyId"::integer as qualify_id,
-        "raceId"::integer as race_id,
-        "driverId"::integer as driver_id,
-        "constructorId"::integer as constructor_id,
-        nullif(btrim("number"), '\N')::integer as car_number,
-        nullif(btrim("position"), '\N')::integer as qualifying_position,
-        nullif(btrim("q1"), '\N') as q1_time_text,
-        nullif(btrim("q2"), '\N') as q2_time_text,
-        nullif(btrim("q3"), '\N') as q3_time_text
-    from source
-)
-
-select * from cleaned
-
+SELECT
+    "qualifyId"::INT AS qualify_id,
+    "raceId"::INT AS race_id,
+    "driverId"::INT AS driver_id,
+    "constructorId"::INT AS constructor_id,
+    NULLIF(TRIM("number"), '\N')::INT AS car_number,
+    NULLIF(TRIM("position"), '\N')::INT AS qualifying_position,
+    NULLIF(TRIM("q1"), '\N') AS q1_time_text,
+    NULLIF(TRIM("q2"), '\N') AS q2_time_text,
+    NULLIF(TRIM("q3"), '\N') AS q3_time_text
+FROM {{ source('bronze', 'qualifying') }}

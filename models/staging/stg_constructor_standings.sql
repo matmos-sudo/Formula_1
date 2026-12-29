@@ -1,18 +1,9 @@
-with source as (
-    select * from {{ source('bronze', 'constructor_standings') }}
-),
-
-cleaned as (
-    select
-        "constructorStandingsId"::integer as constructor_standings_id,
-        "raceId"::integer as race_id,
-        "constructorId"::integer as constructor_id,
-        nullif(btrim("points"), '\N')::numeric(7, 2) as points,
-        nullif(btrim("position"), '\N')::integer as standing_position,
-        nullif(btrim("positionText"), '\N') as position_text,
-        nullif(btrim("wins"), '\N')::integer as wins
-    from source
-)
-
-select * from cleaned
-
+SELECT
+    "constructorStandingsId"::INT AS constructor_standings_id,
+    "raceId"::INT AS race_id,
+    "constructorId"::INT AS constructor_id,
+    NULLIF(TRIM("points"), '\N')::NUMERIC(7, 2) AS points,
+    NULLIF(TRIM("position"), '\N')::INT AS standing_position,
+    NULLIF(TRIM("positionText"), '\N') AS position_text,
+    NULLIF(TRIM("wins"), '\N')::INT AS wins
+FROM {{ source('bronze', 'constructor_standings') }}

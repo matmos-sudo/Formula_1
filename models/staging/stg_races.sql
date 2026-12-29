@@ -1,30 +1,21 @@
-with source as (
-    select * from {{ source('bronze', 'races') }}
-),
-
-cleaned as (
-    select
-        "raceId"::integer as race_id,
-        "year"::integer as season_year,
-        "round"::integer as round_number,
-        "circuitId"::integer as circuit_id,
-        nullif(btrim("name"), '\N') as race_name,
-        nullif(btrim("date"), '\N')::date as race_date,
-        nullif(btrim("time"), '\N')::time as race_time,
-        nullif(btrim("url"), '\N') as source_url,
-        nullif(btrim("fp1_date"), '\N')::date as fp1_date,
-        nullif(btrim("fp1_time"), '\N')::time as fp1_time,
-        nullif(btrim("fp2_date"), '\N')::date as fp2_date,
-        nullif(btrim("fp2_time"), '\N')::time as fp2_time,
-        nullif(btrim("fp3_date"), '\N')::date as fp3_date,
-        nullif(btrim("fp3_time"), '\N')::time as fp3_time,
-        nullif(btrim("quali_date"), '\N')::date as quali_date,
-        nullif(btrim("quali_time"), '\N')::time as quali_time,
-        nullif(btrim("sprint_date"), '\N')::date as sprint_date,
-        nullif(btrim("sprint_time"), '\N')::time as sprint_time,
-        (nullif(btrim("sprint_date"), '\N') is not null) as has_sprint
-    from source
-)
-
-select * from cleaned
-
+SELECT
+    "raceId"::INT AS race_id,
+    "year"::INT AS season_year,
+    "round"::INT AS round_number,
+    "circuitId"::INT AS circuit_id,
+    NULLIF(TRIM("name"), '\N') AS race_name,
+    NULLIF(TRIM("date"), '\N')::DATE AS race_date,
+    NULLIF(TRIM("time"), '\N')::TIME AS race_time,
+    NULLIF(TRIM("url"), '\N') AS source_url,
+    NULLIF(TRIM("fp1_date"), '\N')::DATE AS fp1_date,
+    NULLIF(TRIM("fp1_time"), '\N')::TIME AS fp1_time,
+    NULLIF(TRIM("fp2_date"), '\N')::DATE AS fp2_date,
+    NULLIF(TRIM("fp2_time"), '\N')::TIME AS fp2_time,
+    NULLIF(TRIM("fp3_date"), '\N')::DATE AS fp3_date,
+    NULLIF(TRIM("fp3_time"), '\N')::TIME AS fp3_time,
+    NULLIF(TRIM("quali_date"), '\N')::DATE AS quali_date,
+    NULLIF(TRIM("quali_time"), '\N')::TIME AS quali_time,
+    NULLIF(TRIM("sprint_date"), '\N')::DATE AS sprint_date,
+    NULLIF(TRIM("sprint_time"), '\N')::TIME AS sprint_time,
+    (NULLIF(TRIM("sprint_date"), '\N') IS NOT NULL) AS has_sprint
+FROM {{ source('bronze', 'races') }}

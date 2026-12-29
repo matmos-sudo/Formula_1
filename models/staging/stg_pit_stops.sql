@@ -1,18 +1,9 @@
-with source as (
-    select * from {{ source('bronze', 'pit_stops') }}
-),
-
-cleaned as (
-    select
-        "raceId"::integer as race_id,
-        "driverId"::integer as driver_id,
-        "stop"::integer as stop_number,
-        "lap"::integer as lap_number,
-        nullif(btrim("time"), '\N')::time as pit_time,
-        nullif(btrim("duration"), '\N')::numeric(10, 3) as duration_seconds,
-        nullif(btrim("milliseconds"), '\N')::integer as duration_ms
-    from source
-)
-
-select * from cleaned
-
+SELECT
+    "raceId"::INT AS race_id,
+    "driverId"::INT AS driver_id,
+    "stop"::INT AS stop_number,
+    "lap"::INT AS lap_number,
+    NULLIF(TRIM("time"), '\N')::TIME AS pit_time,
+    NULLIF(TRIM("duration"), '\N')::NUMERIC(10, 3) AS duration_seconds,
+    NULLIF(TRIM("milliseconds"), '\N')::INT AS duration_ms
+FROM {{ source('bronze', 'pit_stops') }}

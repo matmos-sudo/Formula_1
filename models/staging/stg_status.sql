@@ -1,13 +1,4 @@
-with source as (
-    select * from {{ source('bronze', 'status') }}
-),
-
-cleaned as (
-    select
-        "statusId"::integer as status_id,
-        nullif(btrim("status"), '\N') as status_name
-    from source
-)
-
-select * from cleaned
-
+SELECT
+    "statusId"::INT AS status_id,
+    NULLIF(TRIM("status"), '\N') AS status_name
+FROM {{ source('bronze', 'status') }}
