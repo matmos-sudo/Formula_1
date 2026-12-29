@@ -1,5 +1,4 @@
 SELECT
-    MD5('circuit|' || circuit_id::TEXT) AS circuit_key,
     circuit_id,
     circuit_ref,
     circuit_name,
