@@ -1,30 +1,21 @@
-with source as (
-    select * from {{ source('bronze', 'results') }}
-),
-
-cleaned as (
-    select
-        "resultId"::integer as result_id,
-        "raceId"::integer as race_id,
-        "driverId"::integer as driver_id,
-        "constructorId"::integer as constructor_id,
-        nullif(btrim("number"), '\N')::integer as car_number,
-        nullif(btrim("grid"), '\N')::integer as grid_position,
-        nullif(btrim("position"), '\N')::integer as finish_position,
-        nullif(btrim("positionText"), '\N') as position_text,
-        nullif(btrim("positionOrder"), '\N')::integer as position_order,
-        nullif(btrim("points"), '\N')::numeric(6, 2) as points,
-        nullif(btrim("laps"), '\N')::integer as laps,
-        nullif(btrim("time"), '\N') as time_text,
-        nullif(btrim("milliseconds"), '\N')::integer as race_time_ms,
-        nullif(btrim("fastestLap"), '\N')::integer as fastest_lap_number,
-        nullif(btrim("rank"), '\N')::integer as fastest_lap_rank,
-        nullif(btrim("fastestLapTime"), '\N') as fastest_lap_time_text,
-        nullif(btrim("fastestLapSpeed"), '\N')::numeric(7, 3) as fastest_lap_speed_kph,
-        "statusId"::integer as status_id,
-        (nullif(btrim("positionText"), '\N') ~ '^[0-9]+$') as is_classified
-    from source
-)
-
-select * from cleaned
-
+SELECT
+    "resultId"::INT AS result_id,
+    "raceId"::INT AS race_id,
+    "driverId"::INT AS driver_id,
+    "constructorId"::INT AS constructor_id,
+    NULLIF(TRIM("number"), '\N')::INT AS car_number,
+    NULLIF(TRIM("grid"), '\N')::INT AS grid_position,
+    NULLIF(TRIM("position"), '\N')::INT AS finish_position,
+    NULLIF(TRIM("positionText"), '\N') AS position_text,
+    NULLIF(TRIM("positionOrder"), '\N')::INT AS position_order,
+    NULLIF(TRIM("points"), '\N')::NUMERIC(6, 2) AS points,
+    NULLIF(TRIM("laps"), '\N')::INT AS laps,
+    NULLIF(TRIM("time"), '\N') AS time_text,
+    NULLIF(TRIM("milliseconds"), '\N')::INT AS race_time_ms,
+    NULLIF(TRIM("fastestLap"), '\N')::INT AS fastest_lap_number,
+    NULLIF(TRIM("rank"), '\N')::INT AS fastest_lap_rank,
+    NULLIF(TRIM("fastestLapTime"), '\N') AS fastest_lap_time_text,
+    NULLIF(TRIM("fastestLapSpeed"), '\N')::NUMERIC(7, 3) AS fastest_lap_speed_kph,
+    "statusId"::INT AS status_id,
+    (NULLIF(TRIM("positionText"), '\N') ~ '^[0-9]+$') AS is_classified
+FROM {{ source('bronze', 'results') }}

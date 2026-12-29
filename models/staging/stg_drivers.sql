@@ -1,25 +1,16 @@
-with source as (
-    select * from {{ source('bronze', 'drivers') }}
-),
-
-cleaned as (
-    select
-        "driverId"::integer as driver_id,
-        nullif(btrim("driverRef"), '\N') as driver_ref,
-        nullif(btrim("number"), '\N')::integer as permanent_number,
-        upper(nullif(btrim("code"), '\N')) as driver_code,
-        nullif(btrim("forename"), '\N') as forename,
-        nullif(btrim("surname"), '\N') as surname,
-        concat_ws(
-            ' ',
-            nullif(btrim("forename"), '\N'),
-            nullif(btrim("surname"), '\N')
-        ) as full_name,
-        nullif(btrim("dob"), '\N')::date as date_of_birth,
-        nullif(btrim("nationality"), '\N') as nationality,
-        nullif(btrim("url"), '\N') as source_url
-    from source
-)
-
-select * from cleaned
-
+SELECT
+    "driverId"::INT AS driver_id,
+    NULLIF(TRIM("driverRef"), '\N') AS driver_ref,
+    NULLIF(TRIM("number"), '\N')::INT AS permanent_number,
+    UPPER(NULLIF(TRIM("code"), '\N')) AS driver_code,
+    NULLIF(TRIM("forename"), '\N') AS forename,
+    NULLIF(TRIM("surname"), '\N') AS surname,
+    CONCAT_WS(
+        ' ',
+        NULLIF(TRIM("forename"), '\N'),
+        NULLIF(TRIM("surname"), '\N')
+    ) AS full_name,
+    NULLIF(TRIM("dob"), '\N')::DATE AS date_of_birth,
+    NULLIF(TRIM("nationality"), '\N') AS nationality,
+    NULLIF(TRIM("url"), '\N') AS source_url
+FROM {{ source('bronze', 'drivers') }}

@@ -1,49 +1,20 @@
 version: 2
 
-# Poznámka k testom: bronzové stĺpce si zachovávajú pôvodný camelCase z CSV a sú
-# case-sensitive. DBT generické testy nad bronzovými stĺpcami by ich bez úvodzoviek
-# preložili na lowercase, preto sú všetky testy dátových typov, kľúčov a väzieb
-# definované až nad staging modelmi v súbore models/schema.yml.
 sources:
   - name: bronze
-    description: >
-      Bronzová vrstva naplnená skriptom ingestion/1_ingestion.sql z pôvodných CSV.
-      Všetky stĺpce sú uložené ako text, názvy zostávajú v pôvodnom camelCase
-      a chýbajúce hodnoty sú NULL. DBT na túto vrstvu nenaväzuje obchodné pravidlá.
     schema: bronze
     tables:
       - name: circuits
-        description: "Okruhy: názov, lokalita, krajina a GPS súradnice. Prirodzený kľúč circuitId."
       - name: constructors
-        description: "Konštruktéri/tímy: názov, národnosť a referenčný odkaz. Prirodzený kľúč constructorId."
       - name: drivers
-        description: "Jazdci: meno, skratka, štartové číslo, dátum narodenia a národnosť. Prirodzený kľúč driverId."
       - name: status
-        description: "Číselník výsledkových stavov (Finished, Engine, Accident, Disqualified a pod.)."
       - name: seasons
-        description: "Zoznam sezón MS F1; každý rok je jedným riadkom."
       - name: races
-        description: >
-          Grand Prix: rok, kolo, okruh, dátum a plánované časy jednotlivých
-          session. Jeden riadok = jedno podujatie kalendára.
       - name: results
-        description: >
-          Hlavná faktová udalosť: výsledok jazdca v konkrétnej Grand Prix.
-          Obsahuje poradie, body, kolá, najrýchlejšie kolo a stav. Jeden riadok
-          = jeden výsledkový záznam (resultId). Jazdec sa v 42 starších pretekoch
-          môže vyskytnúť viackrát, preto je potrebná deduplikácia na zrno
-          pretek–jazdec vo faktovej tabuľke.
       - name: qualifying
-        description: "Kvalifikačné výsledky: poradie a časy Q1, Q2 a Q3."
       - name: lap_times
-        description: "Časy jednotlivých kôl jazdca v pretekoch; zrno pretek–jazdec–kolo."
       - name: pit_stops
-        description: "Zastávky v boxoch od roku 2011: poradie zastávky, kolo, čas a trvanie."
       - name: driver_standings
-        description: "Priebežné poradie a body jazdcov po jednotlivých pretekoch."
       - name: constructor_standings
-        description: "Priebežné poradie a body konštruktérov po jednotlivých pretekoch."
       - name: constructor_results
-        description: "Súhrnné body konštruktéra za jednotlivé preteky (pomocná historická tabuľka)."
       - name: sprint_results
-        description: "Výsledky šprintov od roku 2021; jeden riadok = výsledok jazdca v šprinte."
