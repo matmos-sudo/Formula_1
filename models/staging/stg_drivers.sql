@@ -1,16 +1,16 @@
 SELECT
     "driverId"::INT AS driver_id,
-    NULLIF(TRIM("driverRef"), '\N') AS driver_ref,
-    NULLIF(TRIM("number"), '\N')::INT AS permanent_number,
-    UPPER(NULLIF(TRIM("code"), '\N')) AS driver_code,
-    NULLIF(TRIM("forename"), '\N') AS forename,
-    NULLIF(TRIM("surname"), '\N') AS surname,
+    TRIM("driverRef") AS driver_ref,
+    TRIM("number")::INT AS permanent_number,
+    UPPER(TRIM("code")) AS driver_code,
+    TRIM("forename") AS forename,
+    TRIM("surname") AS surname,
     CONCAT_WS(
         ' ',
-        NULLIF(TRIM("forename"), '\N'),
-        NULLIF(TRIM("surname"), '\N')
+        TRIM("forename"),
+        TRIM("surname")
     ) AS full_name,
-    NULLIF(TRIM("dob"), '\N')::DATE AS date_of_birth,
-    NULLIF(TRIM("nationality"), '\N') AS nationality,
-    NULLIF(TRIM("url"), '\N') AS source_url
+    TRIM("dob")::DATE AS date_of_birth,
+    TRIM("nationality") AS nationality,
+    TRIM("url") AS source_url
 FROM {{ source('bronze', 'drivers') }}
